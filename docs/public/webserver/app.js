@@ -3121,7 +3121,8 @@
     if (els.fwFrequencyField) els.fwFrequencyField.style.display = S2.auto_update ? "" : "none";
     if (els.fwStatus) {
       els.fwStatus.className = "fw-status" + (S2.firmware_install_error ? " error" : "");
-      els.fwStatus.textContent = S2.firmware_install_error || "";
+      var upToDate = nativeAdmin && S2.firmware_versions_loaded && isSpecificFirmwareVersion(S2.latest_version) && firmwareVersionsSame(S2.latest_version, installedFirmwareVersion()) && !S2.firmware_checking && !S2.firmware_installing && !S2.firmware_uploading;
+      els.fwStatus.textContent = S2.firmware_install_error || (upToDate ? "Firmware is up to date." : "");
     }
     if (els.fwActionBtn) {
       var busy = !!(S2.firmware_checking || S2.firmware_installing || S2.firmware_uploading);
@@ -3318,6 +3319,17 @@
       refreshC6FirmwareUi();
     });
   }
+  function monitorNativeMigration(notice, action) {
+    safeGet(eid("text_sensor", "Native migration handoff")).then(function(data) {
+      var status = String((data == null ? void 0 : data.state) || "");
+      if (!notice.isConnected || !status.startsWith("Updating from ESPHome ")) return;
+      action.hidden = true;
+      notice.textContent = status;
+      window.setTimeout(function() {
+        monitorNativeMigration(notice, action);
+      }, 4e3);
+    });
+  }
   function handleFirmwareReconnect() {
     if (!S2.firmware_restart_pending) return;
     S2.firmware_restart_pending = false;
@@ -3325,7 +3337,7 @@
     S2.firmware_uploading = false;
     S2.firmware_install_error = "";
     fetchDeviceSettingsState().then(function() {
-      showBanner("Firmware update complete.", "success");
+      showBanner("Firmware installed.", "success");
       if (!isEditingSetting()) renderSettings();
     }).catch(function() {
       refreshFirmwareUi();
@@ -3504,6 +3516,10 @@
     } else {
       refreshC6FirmwareUi();
       fetchPublicFirmwareVersions();
+      var migrationNotice = el("p", "fw-status");
+      migrationNotice.setAttribute("role", "status");
+      firmwareCard.appendChild(migrationNotice);
+      monitorNativeMigration(migrationNotice, updateButton);
     }
     refreshFirmwareUi();
     return firmwareCard;
