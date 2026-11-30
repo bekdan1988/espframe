@@ -228,6 +228,8 @@
       "screen": [
         "brightness_day",
         "brightness_night",
+        "brightness_morning_transition",
+        "brightness_evening_transition",
         "schedule_enabled",
         "schedule_on_hour",
         "schedule_off_hour",
@@ -314,6 +316,8 @@
       "screen": {
         "brightness_day": "brightness_day",
         "brightness_night": "brightness_night",
+        "brightness_morning_transition": "brightness_morning_transition",
+        "brightness_evening_transition": "brightness_evening_transition",
         "schedule_enabled": "schedule_enabled",
         "schedule_on_hour": "schedule_on_hour",
         "schedule_off_hour": "schedule_off_hour",
@@ -350,6 +354,7 @@
         "tests/fixtures/compat/espframe-config-v1-developer-options.json",
         "tests/fixtures/compat/espframe-config-v1-future-unknown-fields.json",
         "tests/fixtures/compat/espframe-config-v3-device-language.json",
+        "tests/fixtures/compat/espframe-config-v3-brightness-transitions.json",
         "tests/fixtures/compat/espframe-config-v3-slideshow-progress-ring.json",
         "tests/fixtures/compat/espframe-config-v1-malformed-noncritical-values.json"
       ],
@@ -743,7 +748,7 @@
       },
       {
         "id": "metadata",
-        "label": "Metadata",
+        "label": "Display",
         "tab": "immich",
         "function": "makeMetadataCard",
         "settings": [
@@ -751,6 +756,9 @@
           "photo_metadata_location_enabled",
           "photo_metadata_date_format",
           "photo_metadata_date_taken_format"
+        ],
+        "static_entities": [
+          "show_clock"
         ]
       },
       {
@@ -761,7 +769,9 @@
         "function": "makeScreenBrightnessCard",
         "settings": [
           "brightness_day",
-          "brightness_night"
+          "brightness_night",
+          "brightness_morning_transition",
+          "brightness_evening_transition"
         ],
         "static_entities": [
           "sunrise",
@@ -805,7 +815,6 @@
           "clock_format"
         ],
         "static_entities": [
-          "show_clock",
           "timezone",
           "ntp_server_1",
           "ntp_server_2",
@@ -1246,7 +1255,9 @@
         "screen_brightness": {
           "settings": [
             "brightness_day",
-            "brightness_night"
+            "brightness_night",
+            "brightness_morning_transition",
+            "brightness_evening_transition"
           ]
         },
         "night_schedule": {
@@ -1823,6 +1834,8 @@
       "schedule_wake_timeout": {},
       "brightness_day": {},
       "brightness_night": {},
+      "brightness_morning_transition": {},
+      "brightness_evening_transition": {},
       "base_tone_enabled": {},
       "base_tone": {},
       "warm_tones_enabled": {},
@@ -3384,6 +3397,54 @@
       "min": 10,
       "max": 100,
       "step": 5,
+      "firmware_files": [
+        "common/addon/backlight_schedule.yaml"
+      ],
+      "docs_files": [
+        "docs/screen-settings.md"
+      ]
+    },
+    {
+      "key": "brightness_morning_transition",
+      "entity": {
+        "domain": "select",
+        "name": "Screen: Morning Transition"
+      },
+      "default": "Immediately",
+      "options": [
+        "Immediately",
+        "10 minutes",
+        "30 minutes",
+        "60 minutes",
+        "120 minutes"
+      ],
+      "docs_label": "Morning Transition",
+      "docs_default": "Immediately",
+      "docs_description": "Time to reach the new brightness after sunrise",
+      "firmware_files": [
+        "common/addon/backlight_schedule.yaml"
+      ],
+      "docs_files": [
+        "docs/screen-settings.md"
+      ]
+    },
+    {
+      "key": "brightness_evening_transition",
+      "entity": {
+        "domain": "select",
+        "name": "Screen: Evening Transition"
+      },
+      "default": "Immediately",
+      "options": [
+        "Immediately",
+        "10 minutes",
+        "30 minutes",
+        "60 minutes",
+        "120 minutes"
+      ],
+      "docs_label": "Evening Transition",
+      "docs_default": "Immediately",
+      "docs_description": "Time to reach the new brightness after sunset",
       "firmware_files": [
         "common/addon/backlight_schedule.yaml"
       ],
