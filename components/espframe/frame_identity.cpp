@@ -15,7 +15,9 @@ static_assert(ESPHOME_VERSION_CODE == VERSION_CODE(2026, 8, 2) ||
                   ESPHOME_VERSION_CODE == VERSION_CODE(2026, 10, 0) ||
                   ESPHOME_VERSION_CODE == VERSION_CODE(2026, 10, 2) ||
                   ESPHOME_VERSION_CODE == VERSION_CODE(2026, 11, 0) ||
-                  ESPHOME_VERSION_CODE == VERSION_CODE(2026, 11, 1),
+                  ESPHOME_VERSION_CODE == VERSION_CODE(2026, 11, 1) ||
+                  ESPHOME_VERSION_CODE == VERSION_CODE(2026, 12, 0) ||
+                  ESPHOME_VERSION_CODE == VERSION_CODE(2026, 12, 1),
               "Review frame identity startup adapter for this ESPHome version");
 
 namespace esphome::espframe {
