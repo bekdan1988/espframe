@@ -88,7 +88,7 @@ api:
 Add a unique 32-byte base64 key as `api_encryption_key` in `secrets.yaml`; generate one with `openssl rand -base64 32`. Never reuse the Immich API key here. Changing this value later requires reconfiguring the frame in Home Assistant.
 
 ::: info Build tool version
-Use version `2026.12.1` for local builds.
+Use version `2026.11.2` for local builds.
 :::
 
 ## Substitutions
