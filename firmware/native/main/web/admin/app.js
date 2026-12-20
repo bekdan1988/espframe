@@ -994,6 +994,7 @@
     var domain = settingEntityDomain(key);
     var savedValue = value;
     if (domain === "switch") savedValue = !!value;
+    nativeAdminOnly: if (key === "text_shadow_level") domain = "number";
     if (domain === "number") {
       var numberValue = Number(value);
       if (isFinite(numberValue)) savedValue = numberValue;
@@ -2484,13 +2485,11 @@
       includedPanel: true,
       showInclusionHint: false
     });
+    var inclusionGroups = addSelect("Inclusion Groups", "inclusion_matching", false, "");
     if (!supportsStructured) {
-      var inclusionRecovery = addSelect("Inclusion Groups", "inclusion_matching", false, "");
       var inclusionHint = el("div", "setting-hint compatibility-disabled");
       inclusionHint.textContent = "Matching all enabled groups with multiple any-selected people or tags requires Immich 3.2 or newer. Choose Match any enabled group, keep only one group enabled, or reduce the people and tag lists to one item.";
-      inclusionRecovery.appendChild(inclusionHint);
-    } else nativeAdminOnly: if (nativeAdmin) {
-      addSelect("Inclusion Groups", "inclusion_matching", false, "");
+      inclusionGroups.appendChild(inclusionHint);
     }
     function addValueGroup(label, enabledKey, settingKey, defaultValue, disabled, reason) {
       var details = el("div", "filter-group-details");
@@ -2906,6 +2905,15 @@
     displayBody.appendChild(fMetadataLocation);
     displayBody.appendChild(fMetadataDate);
     displayBody.appendChild(metadataDateDetails);
+    nativeAdminOnly: if (nativeSettings.has("text_shadow_level")) {
+      metadataDateDetails.classList.add("field");
+      displayBody.appendChild(rangeSettingField("Text Shadow", "text_shadow_level", {
+        minFallback: 0,
+        maxFallback: 100,
+        stepFallback: 1,
+        valueSuffix: "%"
+      }).field);
+    }
     refreshMetadataDetails();
     return makeCollapsibleCard("Display", displayBody, true, displayBadge);
   }
@@ -5331,6 +5339,9 @@
     var spec = backupImportSettingSpec(entry);
     if (!hasWritableSetting(stateKey)) {
       return backupImportValidation(false, value, backupImportFieldLabel(entry) + " is not supported");
+    }
+    nativeAdminOnly: if (stateKey === "text_shadow_level" && (!Number.isInteger(value) || value < 0 || value > 100)) {
+      return backupImportValidation(false, value, "Text shadow must be between 0% and 100%.");
     }
     if (!spec || !spec.domain) return backupImportValidation(true, value);
     if (spec.domain === "switch") {

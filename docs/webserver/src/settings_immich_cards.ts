@@ -805,13 +805,11 @@
       excludedIdKey: "excluded_tag_ids", excludedLabelKey: "excluded_tag_labels", includedPanel: true, showInclusionHint: false
     });
 
+    var inclusionGroups = addSelect("Inclusion Groups", "inclusion_matching", false, "");
     if (!supportsStructured) {
-      var inclusionRecovery = addSelect("Inclusion Groups", "inclusion_matching", false, "");
       var inclusionHint = el("div", "setting-hint compatibility-disabled");
       inclusionHint.textContent = "Matching all enabled groups with multiple any-selected people or tags requires Immich 3.2 or newer. Choose Match any enabled group, keep only one group enabled, or reduce the people and tag lists to one item.";
-      inclusionRecovery.appendChild(inclusionHint);
-    } else nativeAdminOnly: if (nativeAdmin) {
-      addSelect("Inclusion Groups", "inclusion_matching", false, "");
+      inclusionGroups.appendChild(inclusionHint);
     }
 
     function addValueGroup(label, enabledKey, settingKey, defaultValue, disabled, reason) {
@@ -1470,6 +1468,15 @@
     displayBody.appendChild(fMetadataLocation);
     displayBody.appendChild(fMetadataDate);
     displayBody.appendChild(metadataDateDetails);
+    nativeAdminOnly: if (nativeSettings.has("text_shadow_level")) {
+      metadataDateDetails.classList.add("field");
+      displayBody.appendChild(rangeSettingField("Text Shadow", "text_shadow_level", {
+        minFallback: 0,
+        maxFallback: 100,
+        stepFallback: 1,
+        valueSuffix: "%"
+      }).field);
+    }
 
     refreshMetadataDetails();
     return makeCollapsibleCard("Display", displayBody, true, displayBadge);
